@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="DREAMSCAPE UI Library - Complete Demo">
+  <meta name="theme-color" content="#8ba4b8">
+  <title>DREAMSCAPE UI Library - Complete Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #1a1d24; font-family: system-ui, sans-serif; }
+    #demo-root { width: 100%; height: 100%; }
+    .demo-container { display: flex; flex-direction: column; height: 100%; padding: 1rem; gap: 1rem; }
+    .demo-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: rgba(26,29,36,0.9); border: 1px solid #2d3340; border-radius: 8px; backdrop-filter: blur(10px); }
+    .demo-title { font-size: 1.5rem; font-weight: 200; letter-spacing: 0.1em; text-transform: uppercase; color: #8ba4b8; }
+    .demo-controls { display: flex; gap: 0.5rem; }
+    .demo-btn { padding: 0.5rem 1rem; background: transparent; border: 1px solid #4a5a6a; color: #d8dce3; border-radius: 4px; cursor: pointer; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; transition: all 0.2s; }
+    .demo-btn:hover { border-color: #8ba4b8; color: #8ba4b8; }
+    .demo-btn.primary { border-color: #8ba4b8; background: #8ba4b8; color: #1a1d24; }
+    .demo-btn.primary:hover { background: #a8bccf; border-color: #a8bccf; }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; flex: 1; overflow-y: auto; padding: 0.5rem; }
+    .demo-card { background: rgba(30,34,43,0.8); border: 1px solid #2d3340; border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; backdrop-filter: blur(10px); }
+    .demo-card h3 { font-size: 1rem; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; color: #8ba4b8; margin: 0; }
+    .demo-card .btn-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .demo-card .row { display: flex; gap: 0.5rem; }
+    .demo-card .row > * { flex: 1; }
+    .log-container { background: #1a1d24; border: 1px solid #2d3340; border-radius: 8px; padding: 1rem; height: 200px; overflow-y: auto; font-family: monospace; font-size: 0.75rem; color: #8ba4b8; }
+    .log-entry { padding: 0.25rem 0; border-bottom: 1px solid #2d3340; }
+    .log-entry:last-child { border-bottom: none; }
+    .log-time { color: #4a5a6a; }
+    .log-event { color: #c9d4db; }
+    .log-data { color: #7fd4e8; }
+    .form-field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .form-field label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #8ba4b8; }
+    .form-field input, .form-field select { padding: 0.5rem; background: #1a1d24; border: 1px solid #2d3340; color: #d8dce3; border-radius: 4px; font-size: 0.875rem; }
+    .form-field input:focus, .form-field select:focus { outline: none; border-color: #8ba4b8; box-shadow: 0 0 0 2px rgba(139,164,184,0.2); }
+    .tabs-demo { display: flex; flex-direction: column; gap: 0.5rem; }
+    .tabs-list { display: flex; gap: 0.25rem; border-bottom: 1px solid #2d3340; }
+    .tabs-list button { padding: 0.5rem 1rem; background: transparent; border: none; border-bottom: 2px solid transparent; color: #6b7a8a; cursor: pointer; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; transition: all 0.2s; }
+    .tabs-list button.active { color: #8ba4b8; border-bottom-color: #8ba4b8; }
+    .tabs-list button:hover:not(.active) { color: #a8b8c3; }
+    .tab-panel { display: none; padding: 1rem 0; color: #a8b8c3; font-size: 0.875rem; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div id="demo-root">
+    <div class="demo-container">
+      <header class="demo-header">
+        <h1 class="demo-title">DREAMSCAPE UI Demo</h1>
+        <div class="demo-controls">
+          <button class="demo-btn" id="btn-theme">Toggle Theme</button>
+          <button class="demo-btn" id="btn-language">RU/EN</button>
+          <button class="demo-btn" id="btn-reduced">Reduced Motion</button>
+          <button class="demo-btn" id="btn-contrast">High Contrast</button>
+        </div>
+      </header>
+      
+      <div class="demo-grid">
+        <!-- Menu Demo -->
+        <div class="demo-card">
+          <h3>Menus</h3>
+          <div class="btn-group">
+            <button class="demo-btn primary" id="show-main-menu">Show Main Menu</button>
+            <button class="demo-btn" id="show-pause-menu">Show Pause Menu</button>
+            <button class="demo-btn" id="show-custom-menu">Custom Menu</button>
+          </div>
+        </div>
+        
+        <!-- Panel Demo -->
+        <div class="demo-card">
+          <h3>Panels & Modals</h3>
+          <div class="btn-group">
+            <button class="demo-btn primary" id="show-center-panel">Center Modal</button>
+            <button class="demo-btn" id="show-side-panel">Right Sidebar</button>
+            <button class="demo-btn" id="show-bottom-sheet">Bottom Sheet</button>
+          </div>
+        </div>
+        
+        <!-- Tabs Demo -->
+        <div class="demo-card">
+          <h3>Tabs</h3>
+          <div class="tabs-demo" id="tabs-demo">
+            <div class="tabs-list" id="tabs-list"></div>
+            <div class="tab-panel active" id="panel-symbols">Symbols collected: 12/24<br>Ancient glyphs that resonate with dream energy.</div>
+            <div class="tab-panel" id="panel-phrases">Phrases learned: 8/16<br>Whispered words that shape reality.</div>
+            <div class="tab-panel" id="panel-patterns">Patterns recognized: 5/10<br>Recurring structures in the dreamscape.</div>
+          </div>
+        </div>
+        
+        <!-- Forms Demo -->
+        <div class="demo-card">
+          <h3>Forms</h3>
+          <form id="settings-form" class="form-field">
+            <div class="form-field">
+              <label>Master Volume</label>
+              <input type="range" id="volume-range" min="0" max="1" step="0.05" value="0.8">
+            </div>
+            <div class="form-field">
+              <label>Quality</label>
+              <select id="quality-select">
+                <option value="auto">Auto</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Player Name</label>
+              <input type="text" id="player-name" placeholder="Dreamer" value="Dreamer">
+            </div>
+            <div class="form-field">
+              <label>
+                <input type="checkbox" id="reduced-motion-check"> Reduced Motion
+              </label>
+            </div>
+            <div class="row">
+              <button type="button" class="demo-btn primary" id="form-submit">Save Settings</button>
+              <button type="button" class="demo-btn" id="form-reset">Reset</button>
+            </div>
+          </form>
+        </div>
+        
+        <!-- Transitions Demo -->
+        <div class="demo-card">
+          <h3>Transitions</h3>
+          <div class="btn-group">
+            <button class="demo-btn primary" id="trans-door" data-type="door">Door</button>
+            <button class="demo-btn" id="trans-stairs" data-type="stairs">Stairs</button>
+            <button class="demo-btn" id="trans-bridge" data-type="bridge">Bridge</button>
+            <button class="demo-btn" id="trans-fog" data-type="fog">Fog</button>
+            <button class="demo-btn" id="trans-rift" data-type="rift">Rift</button>
+            <button class="demo-btn" id="trans-custom" data-type="custom">Custom</button>
+          </div>
+        </div>
+        
+        <!-- Prompts & Hints Demo -->
+        <div class="demo-card">
+          <h3>Prompts & Hints</h3>
+          <div class="btn-group">
+            <button class="demo-btn primary" id="prompt-bottom">Bottom Prompt</button>
+            <button class="demo-btn" id="prompt-center">Center Prompt</button>
+            <button class="demo-btn" id="hint-tier1">Hint Tier 1</button>
+            <button class="demo-btn" id="hint-tier2">Hint Tier 2</button>
+            <button class="demo-btn" id="hide-prompts">Hide All</button>
+          </div>
+        </div>
+        
+        <!-- Notifications Demo -->
+        <div class="demo-card">
+          <h3>Notifications</h3>
+          <div class="btn-group">
+            <button class="demo-btn primary" id="notif-success">Success</button>
+            <button class="demo-btn" id="notif-warning">Warning</button>
+            <button class="demo-btn" id="notif-error">Error</button>
+            <button class="demo-btn" id="notif-info">Info</button>
+            <button class="demo-btn" id="notif-action">With Action</button>
+            <button class="demo-btn" id="notif-persistent">Persistent</button>
+          </div>
+        </div>
+        
+        <!-- Loading Demo -->
+        <div class="demo-card">
+          <h3>Loading Screen</h3>
+          <div class="btn-group">
+            <button class="demo-btn primary" id="loading-determinate">Determinate</button>
+            <button class="demo-btn" id="loading-indeterminate">Indeterminate</button>
+            <button class="demo-btn" id="loading-hide">Hide</button>
+          </div>
+        </div>
+        
+        <!-- Event Log -->
+        <div class="demo-card" style="grid-column: 1 / -1;">
+          <h3>Event Log</h3>
+          <div class="log-container" id="event-log"></div>
+          <button class="demo-btn" id="clear-log">Clear Log</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createUIManager, createMenu, createPanel, createTabs, createForm } from '../src/index.js';
+    
+    // Initialize UI Manager
+    const ui = createUIManager({
+      container: document.getElementById('demo-root'),
+      theme: 'dark',
+      language: 'en',
+      reducedMotion: false,
+      highContrast: false,
+      debug: true,
+    });
+    
+    // Event logging
+    const logEl = document.getElementById('event-log');
+    function log(event, data) {
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      const time = new Date().toLocaleTimeString();
+      entry.innerHTML = `<span class="log-time">[${time}]</span> <span class="log-event">${event}</span> ${data ? `<span class="log-data">${JSON.stringify(data)}</span>` : ''}`;
+      logEl.appendChild(entry);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+    
+    // Subscribe to all events
+    const events = ['themechange', 'languagechange', 'transitionstart', 'transitionend', 'promptshow', 'prompthide', 'hintshow', 'hinthide', 'notificationshow', 'notificationhide', 'menuopen', 'menuclose', 'panelopen', 'panelclose', 'tabchange', 'formsubmit', 'formchange', 'settingschange'];
+    events.forEach(event => {
+      ui.on(event as any, (data) => log(event, data));
+    });
+    
+    // Clear log
+    document.getElementById('clear-log')?.addEventListener('click', () => {
+      logEl.innerHTML = '';
+    });
+    
+    // ========================================================================
+    // MENUS
+    // ========================================================================
+    
+    const mainMenu = createMenu(ui, 'main', {
+      title: 'DREAMSCAPE',
+      subtitle: 'A surreal exploration game',
+      buttons: [
+        { text: 'Continue', variant: 'primary', size: 'lg', onClick: () => { log('menu-action', 'Continue'); mainMenu.hide(); } },
+        { text: 'New Journey', variant: 'secondary', onClick: () => { log('menu-action', 'New Journey'); mainMenu.hide(); } },
+        { text: 'Infinite Dream', variant: 'secondary', onClick: () => { log('menu-action', 'Infinite Dream'); mainMenu.hide(); } },
+        { text: 'Settings', variant: 'ghost', onClick: () => { log('menu-action', 'Settings'); mainMenu.hide(); settingsPanel.show(); } },
+        { text: 'About', variant: 'ghost', onClick: () => { log('menu-action', 'About'); alert('DREAMSCAPE v1.0'); } },
+      ],
+      closable: true,
+    });
+    
+    const pauseMenu = createMenu(ui, 'pause', {
+      title: 'PAUSED',
+      buttons: [
+        { text: 'Resume', variant: 'primary', onClick: () => pauseMenu.hide() },
+        { text: 'Settings', variant: 'secondary', onClick: () => { pauseMenu.hide(); settingsPanel.show(); } },
+        { text: 'Restart', variant: 'secondary', onClick: () => { pauseMenu.hide(); log('menu-action', 'Restart'); } },
+        { text: 'Quit to Menu', variant: 'danger', onClick: () => { pauseMenu.hide(); mainMenu.show(); } },
+      ],
+    });
+    
+    const customMenu = createMenu(ui, 'custom', {
+      title: 'CUSTOM MENU',
+      subtitle: 'Dynamically created menu',
+      buttons: [
+        { text: 'Action 1', variant: 'primary', onClick: () => log('custom-menu', 'Action 1') },
+        { text: 'Action 2', variant: 'secondary', onClick: () => log('custom-menu', 'Action 2') },
+        { text: 'Danger', variant: 'danger', onClick: () => log('custom-menu', 'Danger') },
+        { text: 'Ghost', variant: 'ghost', onClick: () => log('custom-menu', 'Ghost') },
+      ],
+    });
+    
+    document.getElementById('show-main-menu')?.addEventListener('click', () => mainMenu.show());
+    document.getElementById('show-pause-menu')?.addEventListener('click', () => pauseMenu.show());
+    document.getElementById('show-custom-menu')?.addEventListener('click', () => customMenu.show());
+    
+    // ========================================================================
+    // PANELS
+    // ========================================================================
+    
+    const settingsPanel = createPanel(ui, 'settings', {
+      title: 'Settings',
+      content: `
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label style="font-size: 0.75rem; text-transform: uppercase; color: #8ba4b8;">Master Volume</label>
+            <input type="range" min="0" max="1" step="0.05" value="0.8" style="accent-color: #8ba4b8;">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label style="font-size: 0.75rem; text-transform: uppercase; color: #8ba4b8;">Graphics Quality</label>
+            <select style="padding: 0.5rem; background: #1a1d24; border: 1px solid #2d3340; color: #d8dce3; border-radius: 4px;">
+              <option value="auto">Auto</option>
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" style="width: 18px; height: 18px; accent-color: #8ba4b8;"> Reduced Motion
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" style="width: 18px; height: 18px; accent-color: #8ba4b8;"> High Contrast
+          </label>
+        </div>
+      `,
+      position: 'center',
+      width: '400px',
+      closable: true,
+    });
+    
+    const sidePanel = createPanel(ui, 'sidebar', {
+      title: 'Journal',
+      content: `
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 60vh; overflow-y: auto;">
+          ${Array.from({length: 10}, (_, i) => `
+            <div style="padding: 0.75rem; background: rgba(139,164,184,0.1); border: 1px solid #2d3340; border-radius: 4px;">
+              <div style="font-size: 0.7rem; color: #8ba4b8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Symbol ${i + 1}</div>
+              <div style="color: #a8b8c3; font-size: 0.875rem;">A mysterious glyph found in the depths.</div>
+              <div style="font-size: 0.7rem; color: #4a5a6a; margin-top: 0.25rem; font-family: monospace;">Zone ${Math.floor(Math.random() * 5) + 1} • ${new Date(Date.now() - Math.random() * 86400000 * 7).toLocaleDateString()}</div>
+            </div>
+          `).join('')}
+        </div>
+      `,
+      position: 'right',
+      width: '350px',
+      height: '100%',
+      closable: true,
+    });
+    
+    const bottomSheet = createPanel(ui, 'bottom-sheet', {
+      title: 'Quick Actions',
+      content: `
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem;">
+          <button class="demo-btn primary" style="padding: 1rem;">Save Game</button>
+          <button class="demo-btn" style="padding: 1rem;">Load Game</button>
+          <button class="demo-btn" style="padding: 1rem;">Screenshot</button>
+          <button class="demo-btn" style="padding: 1rem;">Share</button>
+          <button class="demo-btn danger" style="padding: 1rem; grid-column: 1 / -1;">Quit Game</button>
+        </div>
+      `,
+      position: 'bottom',
+      height: 'auto',
+      closable: true,
+    });
+    
+    document.getElementById('show-center-panel')?.addEventListener('click', () => settingsPanel.show());
+    document.getElementById('show-side-panel')?.addEventListener('click', () => sidePanel.show());
+    document.getElementById('show-bottom-sheet')?.addEventListener('click', () => bottomSheet.show());
+    
+    // ========================================================================
+    // TABS
+    // ========================================================================
+    
+    const tabsList = document.getElementById('tabs-list');
+    const panels = {
+      symbols: document.getElementById('panel-symbols'),
+      phrases: document.getElementById('panel-phrases'),
+      patterns: document.getElementById('panel-patterns'),
+    };
+    
+    const tabData = [
+      { id: 'symbols', label: 'Symbols', panel: 'panel-symbols' },
+      { id: 'phrases', label: 'Phrases', panel: 'panel-phrases' },
+      { id: 'patterns', label: 'Patterns', panel: 'panel-patterns' },
+    ];
+    
+    let activeTab = 'symbols';
+    
+    tabData.forEach(({ id, label, panel }) => {
+      const btn = document.createElement('button');
+      btn.textContent = label;
+      btn.dataset.tab = id;
+      btn.className = id === activeTab ? 'active' : '';
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tabs-list button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        Object.values(panels).forEach(p => p?.classList.remove('active'));
+        panels[id]?.classList.add('active');
+        activeTab = id;
+        log('tabchange', { tabId: id });
+      });
+      tabsList?.appendChild(btn);
+    });
+    
+    // ========================================================================
+    // FORMS
+    // ========================================================================
+    
+    const volumeRange = document.getElementById('volume-range') as HTMLInputElement;
+    const qualitySelect = document.getElementById('quality-select') as HTMLSelectElement;
+    const playerName = document.getElementById('player-name') as HTMLInputElement;
+    const reducedMotionCheck = document.getElementById('reduced-motion-check') as HTMLInputElement;
+    
+    document.getElementById('form-submit')?.addEventListener('click', () => {
+      const data = {
+        masterVolume: parseFloat(volumeRange.value),
+        quality: qualitySelect.value,
+        playerName: playerName.value,
+        reducedMotion: reducedMotionCheck.checked,
+      };
+      log('formsubmit', data);
+      alert('Settings saved!\n' + JSON.stringify(data, null, 2));
+    });
+    
+    document.getElementById('form-reset')?.addEventListener('click', () => {
+      volumeRange.value = '0.8';
+      qualitySelect.value = 'auto';
+      playerName.value = 'Dreamer';
+      reducedMotionCheck.checked = false;
+      log('formreset', {});
+    });
+    
+    // ========================================================================
+    // TRANSITIONS
+    // ========================================================================
+    
+    document.querySelectorAll('[data-type]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const type = btn.getAttribute('data-type')!;
+        if (type === 'custom') {
+          await ui.showTransition({
+            type: 'custom',
+            text: 'Custom Transition',
+            duration: 1500,
+            textDelay: 500,
+            holdTime: 2000,
+            backgroundColor: '#1a0a2e',
+            textColor: '#e86c8c',
+          });
+        } else {
+          await ui.showTransition({ type });
+        }
+      });
+    });
+    
+    // ========================================================================
+    // PROMPTS & HINTS
+    // ========================================================================
+    
+    document.getElementById('prompt-bottom')?.addEventListener('click', () => {
+      ui.showPrompt({
+        message: 'Press E to interact with the ancient console',
+        position: 'bottom',
+        autoHide: 5000,
+      });
+    });
+    
+    document.getElementById('prompt-center')?.addEventListener('click', () => {
+      ui.showPrompt({
+        message: 'A new path has opened...',
+        position: 'center',
+        autoHide: 4000,
+      });
+    });
+    
+    document.getElementById('hint-tier1')?.addEventListener('click', () => {
+      ui.showHint({
+        content: 'Symbols glow when you\'re near a puzzle',
+        tier: 1,
+        position: 'bottom',
+        autoHide: 8000,
+      });
+    });
+    
+    document.getElementById('hint-tier2')?.addEventListener('click', () => {
+      ui.showHint({
+        content: 'The bridge appears only when all three symbols align',
+        tier: 2,
+        position: 'bottom',
+        autoHide: 10000,
+      });
+    });
+    
+    document.getElementById('hide-prompts')?.addEventListener('click', () => {
+      ui.hidePrompt();
+      ui.hideHint();
+    });
+    
+    // ========================================================================
+    // NOTIFICATIONS
+    // ========================================================================
+    
+    document.getElementById('notif-success')?.addEventListener('click', () => {
+      ui.showNotification({
+        message: 'Game saved successfully!',
+        type: 'success',
+        duration: 4000,
+        position: 'top-right',
+      });
+    });
+    
+    document.getElementById('notif-warning')?.addEventListener('click', () => {
+      ui.showNotification({
+        message: 'Low memory detected. Consider lowering graphics quality.',
+        type: 'warning',
+        duration: 6000,
+        position: 'top-right',
+      });
+    });
+    
+    document.getElementById('notif-error')?.addEventListener('click', () => {
+      ui.showNotification({
+        message: 'Failed to connect to server. Retrying...',
+        type: 'error',
+        duration: 5000,
+        position: 'top-right',
+      });
+    });
+    
+    document.getElementById('notif-info')?.addEventListener('click', () => {
+      ui.showNotification({
+        message: 'New symbol discovered: The Spiral',
+        type: 'info',
+        duration: 4000,
+        position: 'top-right',
+      });
+    });
+    
+    document.getElementById('notif-action')?.addEventListener('click', () => {
+      ui.showNotification({
+        message: 'Update available. Restart to apply?',
+        type: 'info',
+        duration: 0,
+        position: 'top-center',
+        action: {
+          label: 'Restart Now',
+          onClick: () => log('notification-action', 'Restart clicked'),
+        },
+      });
+    });
+    
+    document.getElementById('notif-persistent')?.addEventListener('click', () => {
+      ui.showNotification({
+        message: 'This notification will not auto-dismiss',
+        type: 'info',
+        duration: 0,
+        position: 'bottom-center',
+      });
+    });
+    
+    // ========================================================================
+    // LOADING
+    // ========================================================================
+    
+    let loadingInterval: number;
+    
+    document.getElementById('loading-determinate')?.addEventListener('click', () => {
+      ui.showLoading({
+        title: 'DREAMSCAPE',
+        text: 'Loading dream world...',
+        progress: 0,
+        showProgress: true,
+        indeterminate: false,
+      });
+      
+      let progress = 0;
+      clearInterval(loadingInterval);
+      loadingInterval = setInterval(() => {
+        progress += Math.random() * 15;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(loadingInterval);
+          setTimeout(() => ui.hideLoading(), 500);
+        }
+        ui.updateLoading(progress, progress < 30 ? 'Generating terrain...' : progress < 60 ? 'Loading shaders...' : progress < 90 ? 'Initializing audio...' : 'Ready!');
+      }, 200);
+    });
+    
+    document.getElementById('loading-indeterminate')?.addEventListener('click', () => {
+      ui.showLoading({
+        title: 'DREAMSCAPE',
+        text: 'Connecting to dream server...',
+        showProgress: true,
+        indeterminate: true,
+      });
+      
+      setTimeout(() => {
+        ui.updateLoading(100, 'Connected!');
+        setTimeout(() => ui.hideLoading(), 1000);
+      }, 3000);
+    });
+    
+    document.getElementById('loading-hide')?.addEventListener('click', () => {
+      clearInterval(loadingInterval);
+      ui.hideLoading();
+    });
+    
+    // ========================================================================
+    // GLOBAL CONTROLS
+    // ========================================================================
+    
+    document.getElementById('btn-theme')?.addEventListener('click', () => {
+      const newTheme = ui.getTheme() === 'dark' ? 'light' : 'dark';
+      ui.setTheme(newTheme);
+    });
+    
+    document.getElementById('btn-language')?.addEventListener('click', () => {
+      const newLang = ui.getLanguage() === 'en' ? 'ru' : 'en';
+      ui.setLanguage(newLang);
+    });
+    
+    document.getElementById('btn-reduced')?.addEventListener('click', () => {
+      const enabled = !ui.getReducedMotion();
+      ui.setReducedMotion(enabled);
+      (document.getElementById('btn-reduced') as HTMLButtonElement).textContent = enabled ? 'Reduced Motion ON' : 'Reduced Motion';
+    });
+    
+    document.getElementById('btn-contrast')?.addEventListener('click', () => {
+      const enabled = !ui.getHighContrast();
+      ui.setHighContrast(enabled);
+      (document.getElementById('btn-contrast') as HTMLButtonElement).textContent = enabled ? 'High Contrast ON' : 'High Contrast';
+    });
+    
+    // Initial log
+    log('init', { theme: ui.getTheme(), language: ui.getLanguage() });
+    
+    // Expose for debugging
+    (window as any).ui = ui;
+    (window as any).log = log;
+    
+    console.log('DREAMSCAPE UI Demo loaded. Access ui via window.ui');
+  </script>
+</body>
+</html>

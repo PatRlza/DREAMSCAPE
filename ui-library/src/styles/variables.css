@@ -1,0 +1,507 @@
+/**
+ * DREAMSCAPE UI Library - CSS Variables
+ * Beautiful, animated interface theme
+ */
+
+/* ==========================================================================
+   Color Palette
+   ========================================================================== */
+
+:root {
+  /* Primary Brand Colors */
+  --ui-color-primary: #8ba4b8;
+  --ui-color-primary-light: #a8bccf;
+  --ui-color-primary-dark: #6b8a9e;
+  --ui-color-primary-muted: rgba(139, 164, 184, 0.15);
+  --ui-color-primary-glow: rgba(139, 164, 184, 0.4);
+
+  /* Secondary Colors */
+  --ui-color-secondary: #c9d4db;
+  --ui-color-secondary-light: #e8edf0;
+  --ui-color-secondary-dark: #a8b8c3;
+
+  /* Background Colors */
+  --ui-color-bg-deep: #1a1d24;
+  --ui-color-bg-base: #1e222b;
+  --ui-color-bg-elevated: #252a35;
+  --ui-color-bg-overlay: #2d3340;
+  --ui-color-bg-hover: #353d4d;
+  --ui-color-bg-active: #3d475a;
+
+  /* Surface Colors */
+  --ui-color-surface: rgba(26, 29, 36, 0.95);
+  --ui-color-surface-hover: rgba(30, 34, 43, 0.98);
+  --ui-color-surface-glass: rgba(26, 29, 36, 0.8);
+  --ui-color-surface-glass-strong: rgba(26, 29, 36, 0.92);
+
+  /* Border Colors */
+  --ui-color-border-subtle: #2d3340;
+  --ui-color-border-default: #3d475a;
+  --ui-color-border-strong: #4a5a6a;
+  --ui-color-border-accent: #8ba4b8;
+  --ui-color-border-focus: #a8bccf;
+
+  /* Text Colors */
+  --ui-color-text-primary: #d8dce3;
+  --ui-color-text-secondary: #a8b8c3;
+  --ui-color-text-muted: #6b7a8a;
+  --ui-color-text-disabled: #4a5a6a;
+  --ui-color-text-inverse: #1a1d24;
+  --ui-color-text-accent: #8ba4b8;
+  --ui-color-text-accent-light: #c9d4db;
+
+  /* Semantic Colors */
+  --ui-color-success: #7fb881;
+  --ui-color-success-bg: rgba(127, 184, 129, 0.15);
+  --ui-color-success-border: #5a9c5c;
+  --ui-color-warning: #e8c56d;
+  --ui-color-warning-bg: rgba(232, 197, 109, 0.15);
+  --ui-color-warning-border: #d4a843;
+  --ui-color-error: #e87d7d;
+  --ui-color-error-bg: rgba(232, 125, 125, 0.15);
+  --ui-color-error-border: #d45a5a;
+  --ui-color-info: #8ba4b8;
+  --ui-color-info-bg: rgba(139, 164, 184, 0.15);
+  --ui-color-info-border: #6b8a9e;
+
+  /* Accent Colors for Variety */
+  --ui-color-accent-cyan: #7fd4e8;
+  --ui-color-accent-purple: #b89ce8;
+  --ui-color-accent-pink: #e89cd4;
+  --ui-color-accent-orange: #e8b87d;
+  --ui-color-accent-green: #9ce8b8;
+}
+
+/* ==========================================================================
+   Light Theme Override
+   ========================================================================== */
+
+[data-ui-theme="light"] {
+  --ui-color-primary: #5a7a8e;
+  --ui-color-primary-light: #7a9ab8;
+  --ui-color-primary-dark: #4a6a7e;
+  --ui-color-primary-muted: rgba(90, 122, 142, 0.12);
+  --ui-color-primary-glow: rgba(90, 122, 142, 0.3);
+
+  --ui-color-secondary: #5a6a7a;
+  --ui-color-secondary-light: #7a8a9a;
+  --ui-color-secondary-dark: #4a5a6a;
+
+  --ui-color-bg-deep: #f0f2f5;
+  --ui-color-bg-base: #ffffff;
+  --ui-color-bg-elevated: #f8f9fa;
+  --ui-color-bg-overlay: #e8ecf0;
+  --ui-color-bg-hover: #e0e4ea;
+  --ui-color-bg-active: #d8dce3;
+
+  --ui-color-surface: rgba(255, 255, 255, 0.95);
+  --ui-color-surface-hover: rgba(255, 255, 255, 0.98);
+  --ui-color-surface-glass: rgba(255, 255, 255, 0.8);
+  --ui-color-surface-glass-strong: rgba(255, 255, 255, 0.92);
+
+  --ui-color-border-subtle: #e0e4ea;
+  --ui-color-border-default: #d0d5dc;
+  --ui-color-border-strong: #b8bfc8;
+  --ui-color-border-accent: #5a7a8e;
+  --ui-color-border-focus: #7a9ab8;
+
+  --ui-color-text-primary: #2d3340;
+  --ui-color-text-secondary: #4a5a6a;
+  --ui-color-text-muted: #7a8a9a;
+  --ui-color-text-disabled: #a8b0ba;
+  --ui-color-text-inverse: #ffffff;
+  --ui-color-text-accent: #5a7a8e;
+  --ui-color-text-accent-light: #7a9ab8;
+
+  --ui-color-success: #5a9c5c;
+  --ui-color-success-bg: rgba(90, 156, 92, 0.12);
+  --ui-color-success-border: #4a7c4c;
+  --ui-color-warning: #d4a843;
+  --ui-color-warning-bg: rgba(212, 168, 67, 0.12);
+  --ui-color-warning-border: #b89038;
+  --ui-color-error: #d45a5a;
+  --ui-color-error-bg: rgba(212, 90, 90, 0.12);
+  --ui-color-error-border: #b84a4a;
+  --ui-color-info: #5a7a8e;
+  --ui-color-info-bg: rgba(90, 122, 142, 0.12);
+  --ui-color-info-border: #4a6a7e;
+}
+
+/* ==========================================================================
+   High Contrast Override
+   ========================================================================== */
+
+[data-ui-high-contrast="true"] {
+  --ui-color-primary: #00ffff;
+  --ui-color-primary-light: #4dffff;
+  --ui-color-primary-dark: #00cccc;
+  --ui-color-primary-muted: rgba(0, 255, 255, 0.2);
+  --ui-color-primary-glow: rgba(0, 255, 255, 0.5);
+
+  --ui-color-bg-deep: #000000;
+  --ui-color-bg-base: #0a0a0a;
+  --ui-color-bg-elevated: #141414;
+  --ui-color-bg-overlay: #1e1e1e;
+  --ui-color-bg-hover: #282828;
+  --ui-color-bg-active: #323232;
+
+  --ui-color-border-subtle: #333333;
+  --ui-color-border-default: #666666;
+  --ui-color-border-strong: #999999;
+  --ui-color-border-accent: #00ffff;
+  --ui-color-border-focus: #4dffff;
+
+  --ui-color-text-primary: #ffffff;
+  --ui-color-text-secondary: #cccccc;
+  --ui-color-text-muted: #888888;
+  --ui-color-text-disabled: #555555;
+  --ui-color-text-inverse: #000000;
+  --ui-color-text-accent: #00ffff;
+  --ui-color-text-accent-light: #4dffff;
+
+  --ui-color-success: #00ff00;
+  --ui-color-success-bg: rgba(0, 255, 0, 0.2);
+  --ui-color-success-border: #00cc00;
+  --ui-color-warning: #ffff00;
+  --ui-color-warning-bg: rgba(255, 255, 0, 0.2);
+  --ui-color-warning-border: #cccc00;
+  --ui-color-error: #ff4444;
+  --ui-color-error-bg: rgba(255, 68, 68, 0.2);
+  --ui-color-error-border: #cc3333;
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+:root {
+  --ui-font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ui-font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
+  --ui-font-display: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --ui-font-size-xs: 0.6875rem;    /* 11px */
+  --ui-font-size-sm: 0.8125rem;    /* 13px */
+  --ui-font-size-base: 0.9375rem;  /* 15px */
+  --ui-font-size-md: 1rem;         /* 16px */
+  --ui-font-size-lg: 1.125rem;     /* 18px */
+  --ui-font-size-xl: 1.25rem;      /* 20px */
+  --ui-font-size-2xl: 1.5rem;      /* 24px */
+  --ui-font-size-3xl: 2rem;        /* 32px */
+  --ui-font-size-4xl: 2.5rem;      /* 40px */
+  --ui-font-size-5xl: 3.5rem;      /* 56px */
+  --ui-font-size-6xl: 5rem;        /* 80px */
+
+  --ui-font-weight-thin: 100;
+  --ui-font-weight-light: 200;
+  --ui-font-weight-normal: 400;
+  --ui-font-weight-medium: 500;
+  --ui-font-weight-semibold: 600;
+  --ui-font-weight-bold: 700;
+
+  --ui-line-height-tight: 1.1;
+  --ui-line-height-snug: 1.375;
+  --ui-line-height-normal: 1.5;
+  --ui-line-height-relaxed: 1.625;
+  --ui-line-height-loose: 2;
+
+  --ui-letter-spacing-tight: -0.02em;
+  --ui-letter-spacing-normal: 0;
+  --ui-letter-spacing-wide: 0.02em;
+  --ui-letter-spacing-wider: 0.05em;
+  --ui-letter-spacing-widest: 0.1em;
+  --ui-letter-spacing-title: 0.2em;
+  --ui-letter-spacing-logo: 0.4em;
+}
+
+/* ==========================================================================
+   Spacing
+   ========================================================================== */
+
+:root {
+  --ui-space-0: 0;
+  --ui-space-1: 0.25rem;   /* 4px */
+  --ui-space-2: 0.5rem;    /* 8px */
+  --ui-space-3: 0.75rem;   /* 12px */
+  --ui-space-4: 1rem;      /* 16px */
+  --ui-space-5: 1.25rem;   /* 20px */
+  --ui-space-6: 1.5rem;    /* 24px */
+  --ui-space-8: 2rem;      /* 32px */
+  --ui-space-10: 2.5rem;   /* 40px */
+  --ui-space-12: 3rem;     /* 48px */
+  --ui-space-16: 4rem;     /* 64px */
+  --ui-space-20: 5rem;     /* 80px */
+  --ui-space-24: 6rem;     /* 96px */
+}
+
+/* ==========================================================================
+   Border Radius
+   ========================================================================== */
+
+:root {
+  --ui-radius-none: 0;
+  --ui-radius-sm: 0.125rem;   /* 2px */
+  --ui-radius-base: 0.25rem;  /* 4px */
+  --ui-radius-md: 0.375rem;   /* 6px */
+  --ui-radius-lg: 0.5rem;     /* 8px */
+  --ui-radius-xl: 0.75rem;    /* 12px */
+  --ui-radius-2xl: 1rem;      /* 16px */
+  --ui-radius-full: 9999px;
+}
+
+/* ==========================================================================
+   Shadows & Glows
+   ========================================================================== */
+
+:root {
+  --ui-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --ui-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.35);
+  --ui-shadow-base: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --ui-shadow-md: 0 8px 16px rgba(0, 0, 0, 0.45);
+  --ui-shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.5);
+  --ui-shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.55);
+  --ui-shadow-2xl: 0 32px 64px rgba(0, 0, 0, 0.6);
+
+  --ui-glow-sm: 0 0 8px var(--ui-color-primary-glow);
+  --ui-glow-base: 0 0 16px var(--ui-color-primary-glow);
+  --ui-glow-md: 0 0 24px var(--ui-color-primary-glow);
+  --ui-glow-lg: 0 0 48px var(--ui-color-primary-glow);
+  --ui-glow-xl: 0 0 64px var(--ui-color-primary-glow);
+
+  --ui-shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  --ui-shadow-inner-lg: inset 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   Transitions & Animations
+   ========================================================================== */
+
+:root {
+  --ui-transition-fast: 150ms;
+  --ui-transition-base: 250ms;
+  --ui-transition-slow: 350ms;
+  --ui-transition-slower: 500ms;
+  --ui-transition-slowest: 800ms;
+
+  --ui-easing-linear: linear;
+  --ui-easing-ease: ease;
+  --ui-easing-ease-in: ease-in;
+  --ui-easing-ease-out: ease-out;
+  --ui-easing-ease-in-out: ease-in-out;
+  --ui-easing-dream: cubic-bezier(0.23, 1, 0.32, 1);
+  --ui-easing-dream-in: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --ui-easing-dream-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ui-easing-dream-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ui-easing-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ui-easing-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================================================
+   Z-Index Layers
+   ========================================================================== */
+
+:root {
+  --ui-z-base: 0;
+  --ui-z-dropdown: 100;
+  --ui-z-sticky: 200;
+  --ui-z-fixed: 300;
+  --ui-z-modal-backdrop: 400;
+  --ui-z-modal: 500;
+  --ui-z-popover: 600;
+  --ui-z-tooltip: 700;
+  --ui-z-toast: 800;
+  --ui-z-loading: 900;
+  --ui-z-max: 9999;
+}
+
+/* ==========================================================================
+   Breakpoints
+   ========================================================================== */
+
+:root {
+  --ui-breakpoint-sm: 640px;
+  --ui-breakpoint-md: 768px;
+  --ui-breakpoint-lg: 1024px;
+  --ui-breakpoint-xl: 1280px;
+  --ui-breakpoint-2xl: 1536px;
+}
+
+/* ==========================================================================
+   Component-Specific Variables
+   ========================================================================== */
+
+/* Buttons */
+:root {
+  --ui-btn-height-sm: 2rem;      /* 32px */
+  --ui-btn-height-md: 2.5rem;    /* 40px */
+  --ui-btn-height-lg: 3rem;      /* 48px */
+  --ui-btn-padding-x-sm: 0.75rem;
+  --ui-btn-padding-x-md: 1.25rem;
+  --ui-btn-padding-x-lg: 1.75rem;
+  --ui-btn-font-size-sm: var(--ui-font-size-sm);
+  --ui-btn-font-size-md: var(--ui-font-size-base);
+  --ui-btn-font-size-lg: var(--ui-font-size-md);
+}
+
+/* Inputs */
+:root {
+  --ui-input-height-sm: 2rem;    /* 32px */
+  --ui-input-height-md: 2.5rem;  /* 40px */
+  --ui-input-height-lg: 3rem;    /* 48px */
+  --ui-input-padding-x: 0.875rem;
+  --ui-input-padding-y: 0.5rem;
+  --ui-input-font-size: var(--ui-font-size-base);
+  --ui-input-border-width: 1px;
+  --ui-input-transition: border-color var(--ui-transition-fast) var(--ui-easing-dream-out),
+    box-shadow var(--ui-transition-fast) var(--ui-easing-dream-out);
+}
+
+/* Panels/Modals */
+:root {
+  --ui-panel-padding: var(--ui-space-6);
+  --ui-panel-gap: var(--ui-space-4);
+  --ui-panel-border-width: 1px;
+  --ui-panel-backdrop-blur: blur(20px);
+  --ui-panel-backdrop-bg: rgba(26, 29, 36, 0.6);
+}
+
+/* Tabs */
+:root {
+  --ui-tab-height: 2.5rem;
+  --ui-tab-padding-x: 1rem;
+  --ui-tab-font-size: var(--ui-font-size-sm);
+  --ui-tab-indicator-height: 2px;
+  --ui-tab-indicator-color: var(--ui-color-primary);
+}
+
+/* Tooltips */
+:root {
+  --ui-tooltip-max-width: 280px;
+  --ui-tooltip-padding: var(--ui-space-2) var(--ui-space-3);
+  --ui-tooltip-font-size: var(--ui-font-size-sm);
+  --ui-tooltip-arrow-size: 6px;
+  --ui-tooltip-gap: 8px;
+}
+
+/* Notifications/Toasts */
+:root {
+  --ui-toast-min-width: 280px;
+  --ui-toast-max-width: 420px;
+  --ui-toast-padding: var(--ui-space-4) var(--ui-space-5);
+  --ui-toast-gap: var(--ui-space-3);
+  --ui-toast-border-radius: var(--ui-radius-lg);
+  --ui-toast-shadow: var(--ui-shadow-lg);
+}
+
+/* Loading */
+:root {
+  --ui-loading-spinner-size: 40px;
+  --ui-loading-bar-height: 2px;
+  --ui-loading-bar-width: 200px;
+}
+
+/* Scrollbar */
+:root {
+  --ui-scrollbar-width: 8px;
+  --ui-scrollbar-track: transparent;
+  --ui-scrollbar-thumb: var(--ui-color-border-strong);
+  --ui-scrollbar-thumb-hover: var(--ui-color-text-muted);
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-transition-fast: 0ms;
+    --ui-transition-base: 0ms;
+    --ui-transition-slow: 0ms;
+    --ui-transition-slower: 0ms;
+    --ui-transition-slowest: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-ui-reduced-motion="true"] {
+  --ui-transition-fast: 0ms;
+  --ui-transition-base: 0ms;
+  --ui-transition-slow: 0ms;
+  --ui-transition-slower: 0ms;
+  --ui-transition-slowest: 0ms;
+}
+
+[data-ui-reduced-motion="true"] *,
+[data-ui-reduced-motion="true"] *::before,
+[data-ui-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ==========================================================================
+   Focus Visible
+   ========================================================================== */
+
+*:focus-visible {
+  outline: 2px solid var(--ui-color-border-focus);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ui-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Selection
+   ========================================================================== */
+
+::selection {
+  background: var(--ui-color-primary-muted);
+  color: var(--ui-color-text-primary);
+}
+
+/* ==========================================================================
+   Scrollbar Styles
+   ========================================================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-scrollbar-thumb) var(--ui-scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: var(--ui-scrollbar-width);
+  height: var(--ui-scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ui-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ui-scrollbar-thumb);
+  border-radius: var(--ui-radius-full);
+  border: 2px solid var(--ui-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ui-scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
